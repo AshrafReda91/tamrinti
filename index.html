@@ -73,7 +73,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rest);outline-offse
 .ropt:disabled{opacity:.45;cursor:not-allowed}
 .mus{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:8px}
 .mus .chip{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--line) 55%,transparent);color:var(--ink)}
-.mus .chip i,.mm-leg i,.mm-list i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.mus .chip i,.mus .ml i,.mm-leg i,.mm-list i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 .lv3{background:#D9472B}.lv2{background:#EE9A2E}.lv1{background:#F2D16B}.lv0{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .mapbtn{margin-top:10px;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:10px 16px;font-family:var(--display);font-weight:700;min-height:44px}
 .mmap{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,#000 55%,transparent);display:grid;place-items:start center;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
@@ -89,14 +89,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rest);outline-offse
 .mm-bodies figure{margin:0;text-align:center}
 .mm-bodies svg{width:100%;max-height:min(62vh,440px);display:block}
 .mm-bodies figcaption{font-size:.8rem;color:var(--muted)}
-.mm-bodies .base{fill:color-mix(in srgb,var(--ink) 7%,var(--surface));stroke:color-mix(in srgb,var(--ink) 18%,transparent);stroke-width:1}
-.mm-bodies .m{stroke:var(--surface);stroke-width:1.2}
-.mm-bodies .m.lv3{fill:#D9472B}.mm-bodies .m.lv2{fill:#EE9A2E}.mm-bodies .m.lv1{fill:#F2D16B}.mm-bodies .m.lv0{fill:color-mix(in srgb,var(--ink) 12%,var(--surface))}
+.bodysvg .base{fill:color-mix(in srgb,var(--ink) 7%,var(--surface));stroke:color-mix(in srgb,var(--ink) 18%,transparent);stroke-width:1}
+.bodysvg .m{stroke:var(--surface);stroke-width:1.2}
+.bodysvg .m.lv3{fill:#D9472B}.bodysvg .m.lv2{fill:#EE9A2E}.bodysvg .m.lv1{fill:#F2D16B}.bodysvg .m.lv0{fill:color-mix(in srgb,var(--ink) 12%,var(--surface))}
+.mus .mini{display:flex;gap:4px;align-items:flex-end}
+.mus .mini svg{height:150px;width:auto;display:block}
+.mus figure{margin:0;text-align:center}
+.mus figcaption{font-size:.7rem;color:var(--muted)}
+.mus .ml{display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:.75rem;color:var(--muted);margin-inline-start:8px}
+.mus .ml span{display:inline-flex;align-items:center;gap:5px}
 .mm-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 12px;font-size:.88rem}
 .mm-list div{display:flex;align-items:center;gap:7px;padding:3px 0}
 .mm-list div small{color:var(--muted);margin-inline-start:auto;font-size:.75rem}
 .mm-list .off{color:var(--muted)}
-@media (orientation:landscape) and (max-height:560px){.mus{display:none}.mm-bodies svg{max-height:70vh}}
+@media (orientation:landscape) and (max-height:560px){.mus{margin-top:4px}.mus .mini svg{height:68px}.mus .ml,.mus figcaption{display:none}.mm-bodies svg{max-height:70vh}}
 .parts{display:grid;gap:6px}
 .parts-row{display:flex;gap:4px}
 .pseg{height:8px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
@@ -304,7 +310,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rest);outline-offse
     <div class="mm-head"><h2 id="mmTitle">العضلات اللي اتدرّبت النهارده</h2><button type="button" class="mm-x" id="mmClose" aria-label="قفل">✕</button></div>
     <p class="mm-sum" id="mmSum"></p>
     <div class="mm-leg"><span><i class="lv3"></i>شدة عالية</span><span><i class="lv2"></i>متوسطة</span><span><i class="lv1"></i>خفيفة</span><span><i class="lv0"></i>متدرّبتش</span></div>
-    <div class="mm-bodies"><figure><svg id="bodyF" viewBox="0 0 200 410" aria-label="الجسم من قدّام"></svg><figcaption>من قدّام</figcaption></figure><figure><svg id="bodyB" viewBox="0 0 200 410" aria-label="الجسم من ورا"></svg><figcaption>من ورا</figcaption></figure></div>
+    <div class="mm-bodies"><figure><svg id="bodyF" class="bodysvg" viewBox="0 0 200 410" aria-label="الجسم من قدّام"></svg><figcaption>من قدّام</figcaption></figure><figure><svg id="bodyB" class="bodysvg" viewBox="0 0 200 410" aria-label="الجسم من ورا"></svg><figcaption>من ورا</figcaption></figure></div>
     <div class="mm-list" id="mmList"></div>
   </div>
 </div>
@@ -450,7 +456,7 @@ $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',String(snd))
 const MUS={neck:'باسطات الرقبة الخلفية',traps:'شبه المنحرفة',rdelt:'الدالية الخلفية',adelt:'الدالية الأمامية',chest:'الصدرية الكبرى',triceps:'ثلاثية الرؤوس',biceps:'ثنائية الرؤوس',forearm:'عضلات الساعد',rhomb:'المعينية',lats:'الظهرية العريضة',erector:'الناصبة للفقار (أسفل الظهر)',diaph:'الحجاب الحاجز',abs:'المستقيمة البطنية',obliq:'المائلة البطنية',hipflex:'القابضة للورك (الحرقفية القطنية)',pelvic:'عضلات قاع الحوض',gmed:'الألوية الوسطى',glutes:'الألوية الكبرى',quads:'الرباعية الفخذية',adduct:'المقرّبة',hams:'الخلفية (أوتار الركبة)',calves:'السمانة',tibialis:'الظنبوبية الأمامية'};
 const EXM={march:{hipflex:2,quads:1,calves:1,abs:1},hips:{obliq:2,abs:1,erector:1,gmed:1},squat:{quads:3,glutes:3,hams:2,adduct:2,calves:1,erector:1},bridge:{glutes:3,hams:2,erector:2,pelvic:1},pushup:{chest:3,triceps:2,adelt:2,abs:1},climber:{abs:3,hipflex:2,obliq:2,adelt:1,quads:1},bird:{erector:3,glutes:2,gmed:2,abs:2,rdelt:1},yraise:{neck:3,traps:3,rdelt:3,rhomb:3,erector:1},kegelS:{pelvic:3},kegelF:{pelvic:3},hfR:{hipflex:1,quads:1},hfL:{hipflex:1,quads:1},child:{diaph:2,lats:1,erector:1}};
 const LVN=['متدرّبتش','خفيفة','متوسطة','عالية'];
-function musChips(ex){const m=EXM[ex]||{};return Object.keys(m).sort((a,b)=>m[b]-m[a]).map(k=>`<span class="chip" title="شدة ${LVN[m[k]]}"><i class="lv${m[k]}"></i>${MUS[k]}</span>`).join('')}
+function musChips(ex){const m=EXM[ex]||{};const lv=k=>m[k]||0;const svg=v=>`<svg class="bodysvg" viewBox="26 4 148 398" aria-hidden="true">${BASE}${SH.filter(x=>x[1]===v).map(x=>shape(x[2],x[3],x[4],'m lv'+lv(x[0]))).join('')}</svg>`;const names=Object.keys(m).sort((a,b)=>m[b]-m[a]).map(k=>MUS[k]).join('، ');return `<div class="mini" role="img" aria-label="العضلات: ${names}" title="${names}"><figure>${svg('F')}<figcaption>قدّام</figcaption></figure><figure>${svg('B')}<figcaption>ورا</figcaption></figure><div class="ml"><span><i class="lv3"></i>عالية</span><span><i class="lv2"></i>متوسطة</span><span><i class="lv1"></i>خفيفة</span></div></div>`}
 const wk=new Array(S.length).fill(0);
 // body shapes: [muscle, view, type, params, mirror]
 const SH=[
